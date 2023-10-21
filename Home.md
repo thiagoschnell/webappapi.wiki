@@ -1,5 +1,5 @@
 
-# WebApp Api for Android
+# WebApp Api for Android [![sponsor-button54](https://github.com/thiagoschnell/webappapi/assets/78884351/dfbeb8be-b5d7-4c86-8708-81c15351f29e)](https://github.com/sponsors/thiagoschnell)
 
 WebApp Api is Android extended Webview Client are flexible, safe and easier request your Api and supports for using **Cross-Origin Resource Sharing (CORS)**. 
 
@@ -10,7 +10,8 @@ Through the integrated AppMessage allow request Api by activity A and Return the
 _**License**_ Free
 
 **To run the samples** **[Download Android studio Canary](https://developer.android.com/studio/preview)**
-  
+## Contributions
+![sponsor-button75](https://github.com/thiagoschnell/webappapi/assets/78884351/4703d079-9098-45f6-9e79-d50c76ebb745)
 ## Developer sources
 
 
