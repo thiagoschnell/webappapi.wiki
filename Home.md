@@ -7,10 +7,12 @@ This sample WebApp app uses App Message integration for send and receive message
 
 Through the integrated AppMessage allow request Api by activity A and Return the Response to activity B or A.
 
-_**License**_ Free
+_**License**_
+
+	Free for hobbies, Dev/Test and small projects
 
 **To run the samples** **[Download Android studio Canary](https://developer.android.com/studio/preview)**
-## Contributions
+## Become a sponsor
 [![sponsor-button75](https://github.com/thiagoschnell/webappapi/assets/78884351/4703d079-9098-45f6-9e79-d50c76ebb745)](https://github.com/sponsors/thiagoschnell)
 ## Developer sources
 
