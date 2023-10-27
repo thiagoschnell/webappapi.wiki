@@ -157,17 +157,20 @@ Load WebApp with your server url. At the method onLoadFinish will called if your
 
 4. ## Requesting Api url
 
-Details of third parameter 
-1. **receiverName** as identify name of the receiver. Example: appMessage.registerReceiver(**receiverName**
-2. **param** default is 0
-3. **event** the name of event you want to handle in your Receiver **onReceiveMessage**
+In this example we call webapp to get the Android App basic configuration JSON Data on api url "config.php".
+
+> Details of third parameter 
+> 1. **receiverName** as identify name of the receiver. Example: appMessage.registerReceiver(**receiverName**
+> 2. **param** default is 0
+> 3. **event** the name of event you want to handle in your Receiver **onReceiveMessage**
 
 		webapp.corsApi.request(
                                     "config.php", //  your api_url , can be config.php or full url https://webappapi-server.azurewebsites.net/config.php
                                     WebApp.DEFAULT_REQUEST_CONFIG_OPTIONS,
-                                    new JSONObject() {{
-                                        //can also change the receiverName to MainActivity.class
+                                    new JSONObject() {{ //details above
                                         put("receiverName",MainActivity.className);
                                         put("param",0);
                                         put("event","request_url_main_config");
                                     }} );
+
+
