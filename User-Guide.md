@@ -17,7 +17,7 @@ The primary class to use is [AppMessage](https://github.com/thiagoschnell/webapp
 	
 	AppMessage appmessage = new AppMessage(this);
 
-There is also a class [AppMessageReceiver](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/AppMessageReceiver.java) available that can be used to create a new receiver callback, this will used to be called when you received a message on your broadcast.
+There is also a class [AppMessageReceiver](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/AppMessageReceiver.java) available that can be used to create a new receiver callback, this will be used to get called when you received a message on your broadcast.
 
 	private AppMessageReceiver.ReceiverCallback appMessageReceiverCallback = new AppMessageReceiver.ReceiverCallback() {
         @Override
