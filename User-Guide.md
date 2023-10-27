@@ -43,6 +43,8 @@ Now register the receiver in the appMessage, to identify the registered receiver
 
 	appMessage.registerReceiver(MainActivity.className,appMessageReceiver.receiver);
 
+**NOTE**: you are free to reuse the same object appMessage for register multiple AppMessageReceiver.ReceiverCallback on appMessage.registerReceiver.
+
 You can do a test, calling sendTo()
 
 	appMessage.sendTo(MainActivity.className,0,"test","Hello");
