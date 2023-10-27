@@ -49,4 +49,14 @@ You can do a test, calling sendTo()
 
 
 # Using WebApp and api
-coming tomorrow
+
+The primary class to use is [WebApp](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebApp.java).
+
+The following is an example shows how to create a new WebApp and configure WebViewAssetLoader in CORS compilance policy, please check if you have Assets directory on your Android App. Set the Domain withing name of your Server, it will be reference as Base Url and Origin.
+	
+	WebView webview = new WebView(this);
+
+	WebApp webapp = new WebApp(webview,  new WebViewAssetLoader.Builder()
+                    .setDomain("webappapi-server.azurewebsites.net")
+                    .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                    .build());
