@@ -43,7 +43,7 @@ Now register the receiver in the appMessage, to identify the registered receiver
 
 	appMessage.registerReceiver(MainActivity.className,appMessageReceiver.receiver);
 
-**NOTE**: you are free to reuse the same object appMessage for register multiple AppMessageReceiver.ReceiverCallback on appMessage.registerReceiver.
+> **NOTE**: you are free to reuse the same object appMessage for register multiple AppMessageReceiver.ReceiverCallback on appMessage.registerReceiver.
 
 You can do a test, calling sendTo()
 
@@ -54,6 +54,7 @@ You can do a test, calling sendTo()
 
 The primary class to use is [WebApp](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebApp.java).
 
+> ### Creating a new WebApp
 The following is an example shows how to create a new WebApp and configure WebViewAssetLoader in CORS compilance policy, please check if you have Assets directory on your Android App. Set the Domain withing name of your Server, it will be reference as Base Url and Origin.
 	
 	WebView webview = new WebView(this);
