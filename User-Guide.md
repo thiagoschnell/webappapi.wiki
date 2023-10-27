@@ -158,8 +158,7 @@ Load WebApp with your server url. At the method onLoadFinish will called if your
 4. ## Requesting Api url
 
 Details of third parameter 
-1. **receiverName** as identify name of the receiver. In Example you used in 
-appMessage.registerReceiver(MainActivity.className,appMessageReceiver.receiver); and receiverName is MainActivity.className
+1. **receiverName** as identify name of the receiver. Example: appMessage.registerReceiver(**receiverName**
 2. **param** default is 0
 3. **event** the name of event you want to handle in your Receiver **onReceiveMessage**
 
