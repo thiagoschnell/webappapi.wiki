@@ -66,4 +66,4 @@ The following is an example shows how to create a new WebApp and configure WebVi
 
 2. ### Creating Receiver for WebApp to handle requests and responses
 
-1. 2. ### Creating a Handle Request
+1. 3. ### Creating a Handle Request
