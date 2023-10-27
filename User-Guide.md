@@ -157,7 +157,9 @@ Load WebApp with your server url. At the method onLoadFinish will called if your
 
 4. ## Requesting Api url
 
-In this example after onLoadFinish success we call webapp to get the Android App basic configuration JSON Data on api url "config.php".
+In this example after onLoadFinish success we call webapp to get Api url you want, in this case your api url is "config.php".
+
+**Note**:If the Api url is out of you server url, you need do extras configuration at server host service provider.
 
 > Details of third parameter 
 > 1. **receiverName** as identify name of the receiver. Example: appMessage.registerReceiver(**receiverName**
