@@ -54,7 +54,7 @@ You can do a test, calling sendTo()
 
 The primary class to use is [WebApp](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebApp.java).
 
-1.  ### Creating a new WebApp
+1.  ## Creating a new WebApp
 The following is an example shows how to create a new WebApp and configure WebViewAssetLoader in CORS compilance policy, please check if you have Assets directory on your Android App. Set the Domain withing name of your Server, it will be reference as Base Url and Origin.
 	
 	WebView webview = new WebView(this);
@@ -64,7 +64,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
                     .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                     .build());
 
-2. ###  WebApp ReceiverCallback
+2. ##  WebApp ReceiverCallback
 > 1. ### Creating Broadcast Message Receiver for WebApp to handle requests and responses
  Create AppMessageReceiver.ReceiverCallback it will be exclusive for WebApp.
 
@@ -125,3 +125,39 @@ The following is an example shows how to create a new WebApp and configure WebVi
 > 4. ### Set ReceiverCallback to WebApp 
 
 	webapp.setWebAppMessageReceiverCallback(mainActivity2WebAppMessageReceiverCallback);
+
+3. # Load the WebApp
+
+Load WebApp with your server url. At the method onLoadFinish will called if your server url is successfull loaded. After onLoadFinish if you prefer you also start calling the api you want. in this example after onLoadFinish success we call webapp to get the Android App basic configuration on api url "config.php".
+
+    webapp.load("https://webappapi-server.azurewebsites.net/index.html",new WebApp.WebViewClientCallback() {
+                    @Override
+                    public void onLoadFinish(WebView view, String url) {
+                        //load server_url finished
+                        webapp.detachWebAppCallback();
+                        try {
+                            webapp.corsApi.request(
+                                    "config.php", //  your api_url , can be config.php or full url https://webappapi-server.azurewebsites.net/config.php
+                                    WebApp.DEFAULT_REQUEST_CONFIG_OPTIONS,
+                                    new JSONObject() {{
+                                        //can also change the receiverName to MainActivity.class
+                                        put("receiverName",MainActivity2.className);
+                                        put("param",0);
+                                        put("event","request_url_main_config");
+                                    }} );
+                        } catch (Exception e) {
+                            throw new RuntimeException(e);
+                        }
+                    }
+                    @Override
+                    public Boolean onshouldOverrideUrlLoading(WebView view, String url) {
+                        // return false|true or null default
+                        return null;
+                    }
+                    @Override
+                    public void onLoadError(WebView view, WebResourceRequest request, WebResourceErrorCompat error) {
+                        //load server_url error
+                        mainActivity2WebApp.detachWebAppCallback();
+                    }
+                });
+            
