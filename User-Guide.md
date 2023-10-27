@@ -128,7 +128,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
 
 3. # Load the WebApp
 
-Load WebApp with your server url. At the method onLoadFinish will called if your server url is successfull loaded. After onLoadFinish if you prefer you also start calling the api you want. in this example after onLoadFinish success we call webapp to get the Android App basic configuration on api url "config.php".
+Load WebApp with your server url. At the method onLoadFinish will called if your server url is successfull loaded. After onLoadFinish if you prefer you also start calling the api you want. In this example after onLoadFinish success we call webapp to get the Android App basic configuration on api url "config.php".
 
     webapp.load("https://webappapi-server.azurewebsites.net/index.html",new WebApp.WebViewClientCallback() {
                     @Override
@@ -157,7 +157,7 @@ Load WebApp with your server url. At the method onLoadFinish will called if your
                     @Override
                     public void onLoadError(WebView view, WebResourceRequest request, WebResourceErrorCompat error) {
                         //load server_url error
-                        mainActivity2WebApp.detachWebAppCallback();
+                        webapp.detachWebAppCallback();
                     }
                 });
             
