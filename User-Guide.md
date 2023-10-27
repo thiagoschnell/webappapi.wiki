@@ -48,5 +48,5 @@ You can do a test, calling sendTo()
 	appMessage.sendTo(MainActivity.className,0,"test","Hello");
 
 
-# Using App Message
-coming soon
+# Using WebApp and api
+coming tomorrow
