@@ -65,7 +65,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
                     .build());
 
 2. ###  WebApp ReceiverCallback
-> 1. ### Creating Receiver for WebApp to handle requests and responses
+> 1. ### Creating Broadcast Message Receiver for WebApp to handle requests and responses
  Create AppMessageReceiver.ReceiverCallback it will be exclusive for WebApp.
 
 		private AppMessageReceiver.ReceiverCallback webappMessageReceiverCallback = new AppMessageReceiver.ReceiverCallback() {
