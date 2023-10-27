@@ -176,3 +176,8 @@ In this example after onLoadFinish success we call webapp to get Api url you wan
                                     }} );
 
 
+5. ## License
+
+		Free for hobbies, Dev/Test and small projects
+
+Get a **company** license or services [click here](https://github.com/sponsors/thiagoschnell)
