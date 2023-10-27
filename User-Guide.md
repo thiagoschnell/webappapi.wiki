@@ -64,7 +64,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
                     .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                     .build());
 
-2. ##  WebApp ReceiverCallback
+2. ##  WebApp Receiver
 > 1. ### Creating Broadcast Message Receiver for WebApp to handle requests and responses
  Create AppMessageReceiver.ReceiverCallback it will be exclusive for WebApp.
 
@@ -73,7 +73,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
         public void onReceiveMessage ( int param, String event, String data){
 	...
 
-> 2. ### Creating a Handle Request in the Receiver Callback
+> 2. ### Creating a Handle Request in the WebApp Receiver
 
 **onReceiveMessage** create a new event to handle "request_url" 
 
@@ -92,7 +92,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
                 }
 
 
-> 3. ### Creating a Handle Response in the receiver callback
+> 3. ### Creating a Handle Response in the WebApp Receiver
 
 **onReceiveMessage** create a new event to handle "response_url" 
 
@@ -122,7 +122,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
                         }
                     }
 
-> 4. ### Set ReceiverCallback to WebApp 
+> 4. ### Set Receiver to WebApp 
 
 	webapp.setWebAppMessageReceiverCallback(mainActivity2WebAppMessageReceiverCallback);
 
