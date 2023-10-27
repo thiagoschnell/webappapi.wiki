@@ -63,3 +63,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
                     .setDomain("webappapi-server.azurewebsites.net")
                     .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                     .build());
+
+2. ### Creating Receiver for WebApp to handle requests and responses
+
+1. 2. ### Creating a Handle Request
