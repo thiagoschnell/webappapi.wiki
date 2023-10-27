@@ -64,6 +64,64 @@ The following is an example shows how to create a new WebApp and configure WebVi
                     .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                     .build());
 
-2. ### Creating Receiver for WebApp to handle requests and responses
+2. ###  WebApp ReceiverCallback
+> 1. ### Creating Receiver for WebApp to handle requests and responses
+ Create AppMessageReceiver.ReceiverCallback it will be exclusive for WebApp.
 
-1. 3. ### Creating a Handle Request
+		private AppMessageReceiver.ReceiverCallback webappMessageReceiverCallback = new AppMessageReceiver.ReceiverCallback() {
+        @Override
+        public void onReceiveMessage ( int param, String event, String data){
+	...
+
+> 2. ### Creating a Handle Request in the Receiver Callback
+
+**onReceiveMessage** create a new event to handle "request_url" 
+
+	switch (event) {
+		case "request_url": {             
+                  
+
+                    try {
+                        JsonObject json = JsonParser.parseString(data).getAsJsonObject();
+                        String js = "request_url('" + json.get("url").getAsString() + "',$.parseJSON( '" + json.getAsJsonObject("options").toString() + "' ) ,$.parseJSON( '" + json.getAsJsonObject("callback") + "' ))";
+                        mainActivity2WebApp.runJavaScript(js);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                    break;
+                }
+
+
+> 3. ### Creating a Handle Response in the receiver callback
+
+**onReceiveMessage** create a new event to handle "response_url" 
+
+	case "response_url" : {
+                    {
+
+                        try {
+                            JsonObject json = JsonParser.parseString(data).getAsJsonObject();
+                            if(json.getAsJsonObject("error").has("xhr")){
+                                // To do 
+                                // on connection error
+                            }
+                            else if (json.getAsJsonObject("error").has("message")){
+                                // To do
+                                // on script error
+                            }
+                            else {
+                                JsonObject cb = JsonParser.parseString(json.get("cb").getAsString()).getAsJsonObject();
+                                webapp.sendTo(
+                                        cb.get("receiverName").getAsString(),
+                                        cb.get("param").getAsInt(),
+                                        cb.get("event").getAsString(),
+                                        json.get("data").getAsString());
+                            }
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+
+> 4. ### Set ReceiverCallback to WebApp 
+
+	webapp.setWebAppMessageReceiverCallback(mainActivity2WebAppMessageReceiverCallback);
