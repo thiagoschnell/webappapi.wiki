@@ -162,7 +162,7 @@ In this example after onLoadFinish success we call webapp to get Api url you wan
 **Note**:If the Api url is out of you server url, you need do extras configuration at server host service provider.
 
 > Details of third parameter 
-> 1. **receiverName** as identify name of the receiver. Example: appMessage.registerReceiver(**your_receiver_Name_here**,
+> 1. **receiverName** as identify name of the receiver. Example: appMessage.registerReceiver(**your_receiver_Name_here**,appMessageReceiver.receiver);
 > 2. **param** default is 0
 > 3. **event** the name of event you want to handle in your Receiver **onReceiveMessage**
 
