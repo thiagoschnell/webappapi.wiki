@@ -16,7 +16,8 @@ add files [AppMessage.java](https://github.com/thiagoschnell/webappapi/blob/main
  add files [jquery-3.6.1.min.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/jquery-3.6.1.min.js), [c.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/c.js) to your Android App directory Assets 
 
 > ### Server
-add files [index.html](https://github.com/after-project/webappapi-php/blob/main/index.html), [config.php](https://github.com/after-project/webappapi-php/blob/main/config.php) to your PHP server
+add files [index.html](https://github.com/after-project/webappapi-php/blob/main/index.html), [config.php](https://github.com/after-project/webappapi-php/blob/main/config.php) to your PHP server. 
+**Note: in config.php replace https://webappapi-server.azurewebsites.net with you server**
 
 # Using App Message
 The primary class to use is [AppMessage](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/AppMessage.java) which you can just create 
