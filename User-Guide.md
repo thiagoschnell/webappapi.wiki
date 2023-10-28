@@ -181,3 +181,5 @@ In this example after onLoadFinish success we call webapp to get Api url you wan
 Free for hobbies, Dev/Test and small projects
 
 Get a **company** license [click here](https://github.com/sponsors/thiagoschnell)
+
+[<img alt="alt_text" width="90px" src="https://user-images.githubusercontent.com/78884351/277841243-c93af54b-1d8f-401d-b361-c493654a8316.png" />](https://github.com/sponsors/thiagoschnell)
