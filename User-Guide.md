@@ -12,6 +12,12 @@ add files [AppMessage.java](https://github.com/thiagoschnell/webappapi/blob/main
 > ### Web App Api
  add files [WebApp.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebApp.java) to your project
 
+> ### Assets
+ add files [jquery-3.6.1.min.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/jquery-3.6.1.min.js), [c.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/c.js) to your Android App directory Assets 
+
+> ### Server
+add files [index.html](https://github.com/after-project/webappapi-php/blob/main/index.html), [config.php](https://github.com/after-project/webappapi-php/blob/main/config.php) to your PHP server
+
 # Using App Message
 The primary class to use is [AppMessage](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/AppMessage.java) which you can just create 
 	
@@ -128,7 +134,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
 
 3. # Load the WebApp
 
-Load WebApp with your server url. At the method onLoadFinish will called if your server url is successfull loaded. Else if got any problem to load server url the method onLoadError will been called.
+Add the [index.html](https://github.com/after-project/webappapi-php/blob/main/index.html) on your server then call webapp to load the server url. At the method onLoadFinish will called if your server url is successfull loaded. Else if got any problem to load server url the method onLoadError will been called.
 
     webapp.load("https://webappapi-server.azurewebsites.net/index.html",new WebApp.WebViewClientCallback() {
                     @Override
