@@ -186,7 +186,7 @@ In this example after onLoadFinish success we call webapp to get Api url you wan
 
 5. ## License
 
-Free for hobbies, Dev/Test and small projects
+Free for hobbies, Dev/Test and small projects.
 
 
 ### Become a sponsor
