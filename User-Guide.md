@@ -128,7 +128,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
 
 3. # Load the WebApp
 
-Load WebApp with your server url. At the method onLoadFinish will called if your server url is successfull loaded. After onLoadFinish if you prefer you also start calling the api you want. 
+Load WebApp with your server url. At the method onLoadFinish will called if your server url is successfull loaded. if get onLoadFinish you also start calling the api you want. 
 
     webapp.load("https://webappapi-server.azurewebsites.net/index.html",new WebApp.WebViewClientCallback() {
                     @Override
