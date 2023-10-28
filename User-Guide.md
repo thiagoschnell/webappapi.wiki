@@ -163,7 +163,7 @@ In this example after onLoadFinish success we call webapp to get Api url you wan
 
 > Details of third parameter 
 > 1. **receiverName** as identify name of the receiver. Example: appMessage.registerReceiver(**your_receiver_Name_here**
-> 2. **param** default is 0
+> 2. **param** id of message default is 0
 > 3. **event** the name of event you want to handle in your Receiver **onReceiveMessage**
 
 		webapp.corsApi.request(
