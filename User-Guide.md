@@ -167,7 +167,7 @@ Add the [index.html](https://github.com/after-project/webappapi-php/blob/main/in
 
 In this example after onLoadFinish success we call webapp to get Api url you want, in this case your api url is "config.php".
 
-**Note**:If the Api url is out of your server, you need do extras configuration at server host service provider.
+**Note**:If the Api url is out of your server url that you have used to load in webapp, you need do extra configuration at server host service provider.
 
 > Details of third parameter 
 > 1. **receiverName** as identify name of the receiver. Example: appMessage.registerReceiver(**your_receiver_Name_here**
