@@ -55,7 +55,7 @@ Now register the receiver in the appMessage, to identify the registered receiver
 You can do a test, calling sendTo()
 
 	appMessage.sendTo(MainActivity.className,0,"test","Hello");
-
+Can also send message to another activity you just need do this replace "MainActivity.className" to receiverName you want.
 
 # Using WebApp and api
 
