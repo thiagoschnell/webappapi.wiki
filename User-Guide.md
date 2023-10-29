@@ -30,7 +30,9 @@ There is also a class [AppMessageReceiver](https://github.com/thiagoschnell/weba
         @Override
         public void onReceiveMessage ( int param, String event, String data){
             switch (event) {
-                case "on_request_my_url": {      
+                case "my_request_api_url": {     
+				//To do
+				// here receive is where you go handle your api url response data
                     break;
                 }
                 case "test": {
@@ -180,7 +182,7 @@ In this example after onLoadFinish success we call webapp to get Api url you wan
                                     new JSONObject() {{ //details above
                                         put("receiverName",MainActivity.className);
                                         put("param",0);
-                                        put("event","request_url_main_config");
+                                        put("event","my_request_api_url");
                                     }} );
 
 
