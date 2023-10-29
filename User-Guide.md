@@ -92,7 +92,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
                     try {
                         JsonObject json = JsonParser.parseString(data).getAsJsonObject();
                         String js = "request_url('" + json.get("url").getAsString() + "',$.parseJSON( '" + json.getAsJsonObject("options").toString() + "' ) ,$.parseJSON( '" + json.getAsJsonObject("callback") + "' ))";
-                        mainActivity2WebApp.runJavaScript(js);
+                        webapp.runJavaScript(js);
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
