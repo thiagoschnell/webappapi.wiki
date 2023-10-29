@@ -32,7 +32,7 @@ There is also a class [AppMessageReceiver](https://github.com/thiagoschnell/weba
             switch (event) {
                 case "my_request_api_url": {     
 				//To do
-				// here receive is where you go handle your api url response data
+				// here is where you go receive your api url response data
                     break;
                 }
                 case "test": {
