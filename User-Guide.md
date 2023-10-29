@@ -16,8 +16,8 @@ add files [AppMessage.java](https://github.com/thiagoschnell/webappapi/blob/main
  add files [jquery-3.6.1.min.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/jquery-3.6.1.min.js), [c.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/c.js) to your project in the [assets/](https://github.com/thiagoschnell/webappapi/tree/main/app/src/main/assets) directory. 
 
 > ### Server
-add files [index.html](https://github.com/after-project/webappapi-php/blob/main/index.html), [config.php](https://github.com/after-project/webappapi-php/blob/main/config.php) to your PHP server. 
-**Note: in config.php replace https://webappapi-server.azurewebsites.net with you server**
+add files [index.html](https://github.com/after-project/webappapi-php/blob/main/index.html), [api.php](https://github.com/after-project/webappapi-php/blob/main/api.php) to your PHP server. 
+**Note: in api.php replace https://webappapi-server.azurewebsites.net with you server**
 
 # Using App Message
 The primary class to use is [AppMessage](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/AppMessage.java) which you can just create 
@@ -30,7 +30,7 @@ There is also a class [AppMessageReceiver](https://github.com/thiagoschnell/weba
         @Override
         public void onReceiveMessage ( int param, String event, String data){
             switch (event) {
-                case "my_request_api_url": {     
+                case "my_request_event_name": {     
 				//To do
 				// here is where you go receive your api url response data
                     break;
@@ -75,7 +75,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
                     .build());
 
 2. ##  WebApp Receiver
-> 1. ### Creating Broadcast Message Receiver for WebApp to handle requests and responses
+> 1. ### Creating a Receiver to WebApp for handle requests and responses
  Create AppMessageReceiver.ReceiverCallback it will be exclusive for WebApp.
 
 	private AppMessageReceiver.ReceiverCallback webappMessageReceiverCallback = new AppMessageReceiver.ReceiverCallback() {
@@ -83,12 +83,12 @@ The following is an example shows how to create a new WebApp and configure WebVi
         public void onReceiveMessage ( int param, String event, String data){
 	...
 
-> 2. ### Creating a Handle Request in the WebApp Receiver
+> 2. ### Creating a Handle for the Request Api
 
-**onReceiveMessage** create a new event to handle "request_url" 
+**onReceiveMessage** create a new event to handle "request_api" 
 
 	switch (event) {
-		case "request_url": {                               
+		case "request_api": {                               
 
                     try {
                         JsonObject json = JsonParser.parseString(data).getAsJsonObject();
@@ -101,11 +101,11 @@ The following is an example shows how to create a new WebApp and configure WebVi
                 }
 
 
-> 3. ### Creating a Handle Response in the WebApp Receiver
+> 3. ### Creating a Handle for the Response Api
 
-**onReceiveMessage** create a new event to handle "response_url" 
+**onReceiveMessage** create a new event to handle "response_api" 
 
-	case "response_url" : {
+	case "response_api" : {
                     {
 
                         try {
@@ -166,7 +166,7 @@ Add the [index.html](https://github.com/after-project/webappapi-php/blob/main/in
 
 4. ## Requesting Api url
 
-In this example after onLoadFinish success we call webapp to get Api url you want, in this case your api url is "config.php".
+In this example after onLoadFinish success we call webapp to get Api url you want, in this case your api url is "api.php".
 
 **Note**:If the Api url is out of your server url that you have used to load in webapp, you need do extra configuration at your server.
 
@@ -176,12 +176,12 @@ In this example after onLoadFinish success we call webapp to get Api url you wan
 > 3. **event** the name of event you want to handle in your Receiver **onReceiveMessage**
 
 		webapp.corsApi.request(
-                                    "config.php", //  your api_url , can be config.php or full url https://webappapi-server.azurewebsites.net/config.php
+                                    "api.php", //  your api_url , can be "api.php" or full url "https://webappapi-server.azurewebsites.net/api.php"
                                     WebApp.DEFAULT_REQUEST_CONFIG_OPTIONS,
                                     new JSONObject() {{ //details above
                                         put("receiverName",MainActivity.className);
                                         put("param",0);
-                                        put("event","my_request_api_url");
+                                        put("event","my_request_event_name");
                                     }} );
 
 
