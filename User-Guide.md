@@ -88,8 +88,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
 **onReceiveMessage** create a new event to handle "request_url" 
 
 	switch (event) {
-		case "request_url": {             
-                  
+		case "request_url": {                               
 
                     try {
                         JsonObject json = JsonParser.parseString(data).getAsJsonObject();
