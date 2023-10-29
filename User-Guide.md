@@ -164,7 +164,7 @@ Add the [index.html](https://github.com/after-project/webappapi-php/blob/main/in
                 });
             
 
-4. ## Requesting Api url
+4. ## Requesting your Api url
 
 In this example after onLoadFinish success we call webapp to get Api url you want, in this case your api url is "api.php".
 
