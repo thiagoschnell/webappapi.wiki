@@ -13,7 +13,7 @@ add files [AppMessage.java](https://github.com/thiagoschnell/webappapi/blob/main
  add files [WebApp.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebApp.java) to your project
 
 > ### Assets
- add files [jquery-3.6.1.min.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/jquery-3.6.1.min.js), [c.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/c.js) to your Android App directory Assets 
+ add files [jquery-3.6.1.min.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/jquery-3.6.1.min.js), [c.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/c.js) to your project resources in the assets/ directory. 
 
 > ### Server
 add files [index.html](https://github.com/after-project/webappapi-php/blob/main/index.html), [config.php](https://github.com/after-project/webappapi-php/blob/main/config.php) to your PHP server. 
