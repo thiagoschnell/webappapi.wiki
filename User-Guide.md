@@ -13,7 +13,7 @@ add files [AppMessage.java](https://github.com/thiagoschnell/webappapi/blob/main
  add files [WebApp.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebApp.java) to your project
 
 > ### Assets
- add files [jquery-3.6.1.min.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/jquery-3.6.1.min.js), [c.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/c.js) in the assets/ directory. 
+ add files [jquery-3.6.1.min.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/jquery-3.6.1.min.js), [c.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/c.js) to your project in the [assets/](https://github.com/thiagoschnell/webappapi/tree/main/app/src/main/assets) directory. 
 
 > ### Server
 add files [index.html](https://github.com/after-project/webappapi-php/blob/main/index.html), [config.php](https://github.com/after-project/webappapi-php/blob/main/config.php) to your PHP server. 
@@ -63,7 +63,7 @@ Example appMessage.sendTo(**MainActivity2.className**
 The primary class to use is [WebApp](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebApp.java).
 
 1.  ## Creating a new WebApp
-The following is an example shows how to create a new WebApp and configure WebViewAssetLoader in CORS compilance policy, please check if you have Assets directory on your Android App. Set domain as same you go use in the url of your server that will be used to Load the WebApp.
+The following is an example shows how to create a new WebApp and configure WebViewAssetLoader in CORS compilance policy, please check if you have [assets/](https://github.com/thiagoschnell/webappapi/tree/main/app/src/main/assets) directory on your project. Set domain as same you go use in the url of your server that will be used to Load the WebApp.
 	
 	WebView webview = new WebView(this);
 
