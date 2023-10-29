@@ -132,7 +132,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
 
 > 4. ### Set Receiver to WebApp 
 
-	webapp.setWebAppMessageReceiverCallback(mainActivity2WebAppMessageReceiverCallback);
+	webapp.setWebAppMessageReceiverCallback(webappMessageReceiverCallback);
 
 3. # Load the WebApp
 
