@@ -10,7 +10,8 @@ This sample WebApp app uses App Message integration for send and receive message
 add files [AppMessage.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/AppMessage.java) and [AppMessageReceiver.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/AppMessageReceiver.java) to your project
 
 > ### Web App Api
- add files [WebApp.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebApp.java) and [IWebAppApi.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/IWebAppApi.java) to your project
+ add files [WebApp.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebApp.java), 
+[IWebAppApi.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/IWebAppApi.java), [WebAppClient.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebAppClient.java), to your project
 
 > ### Assets
  add files [jquery-3.6.1.min.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/jquery-3.6.1.min.js), [c.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/c.js) to your project in the [assets/](https://github.com/thiagoschnell/webappapi/tree/main/app/src/main/assets) directory. 
@@ -79,7 +80,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
 
 Add the [index.html](https://github.com/after-project/webappapi-php/blob/main/index.html) on your server, call webapp to load it by passing the server url. At the method onLoadFinish will called if your server url is successfull loaded. Else if got any problem to load server url the method onLoadError will been called.
 
-    webapp.load("https://webappapi-server.azurewebsites.net/index.html",new WebApp.WebViewClientCallback() {
+    webapp.load("https://webappapi-server.azurewebsites.net/index.html",new WebAppClient() {
                     @Override
                     public void onLoadFinish(WebView view, String url) {
                         //load server_url finished
