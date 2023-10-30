@@ -10,8 +10,8 @@ This sample WebApp app uses App Message integration for send and receive message
 add files [AppMessage.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/AppMessage.java) and [AppMessageReceiver.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/AppMessageReceiver.java) to your project
 
 > ### Web App Api
- add files [WebApp.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebApp.java), 
-[IWebAppApi.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/IWebAppApi.java), [WebAppClient.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebAppClient.java), to your project
+ add files [WebApp.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebApp.java) and 
+[WebAppApi.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebAppApi.java) to your project
 
 > ### Assets
  add files [jquery-3.6.1.min.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/jquery-3.6.1.min.js), [c.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/c.js) to your project in the [assets/](https://github.com/thiagoschnell/webappapi/tree/main/app/src/main/assets) directory. 
@@ -79,7 +79,7 @@ The following is an example shows how to create a new WebApp and configure WebVi
 
 Add the [index.html](https://github.com/after-project/webappapi-php/blob/main/index.html) on your server, call webapp to load it by passing the server url. At the method onLoadFinish will called if your server url is successfull loaded. Else if got any problem to load server url the method onLoadError will been called.
 
-    webapp.load("https://webappapi-server.azurewebsites.net/index.html",new WebAppClient() {
+    webapp.load("https://webappapi-server.azurewebsites.net/index.html",new WebAppCallback() {
                     @Override
                     public void onLoadFinish(WebView view, String url) {
                         //load server_url finished
@@ -103,22 +103,27 @@ Add the [index.html](https://github.com/after-project/webappapi-php/blob/main/in
 
 Here is an example of how to create a WebAppApi Callback to handle request Api events. 
 
-	private IWebAppApi webAppApiCallback = new IWebAppApi(){
-        @Override
+	private WebAppApiCallback webAppApiCallback = new WebAppApiCallback (){
+         @Override
         public void onRequestCanceled() {
             Add_Loading_Text("request canceled");
             Toast.makeText(MainActivity2.this,"Request Api has canceled.",Toast.LENGTH_LONG).show();
         }
         @Override
-        public void onResponseApiSuccess(String receiverName, int param, String event, String data) {
-            appMessage.sendTo(receiverName,param,event,data);
+        public void onRequestApi(String api_url, JSONObject options, JSONObject callback) {
+            String js = "request_url('" + api_url + "',$.parseJSON( '" + options + "' ) ,$.parseJSON( '" + callback + "' ))";
+            webapp.runJavaScript(js);
         }
         @Override
-        public void onResponseApiErrorConnection() {
+        public void onResponseApi(String receiverName, int param, String event, String data) {
+            appmessage.sendTo(receiverName,param,event,data);
+        }
+        @Override
+        public void onResponseApiConnectionError() {
             Add_Loading_Text("connection error");
         }
         @Override
-        public void onResponseApiErrorScript() {
+        public void onResponseApiScriptError() {
             Add_Loading_Text("script error");
         }
 	};
@@ -135,7 +140,7 @@ In this example after onLoadFinish success we call webapp to get Api url you wan
 > 2. **param** id of message default is 0
 > 3. **event** the name of event you want to handle in your Receiver **onReceiveMessage**
 
-		webapp.corsApi.request(
+		webapp.api.request(
                                     "api.php", //  your api_url , can be "api.php" or full url "https://webappapi-server.azurewebsites.net/api.php"
                                     WebApp.DEFAULT_REQUEST_CONFIG_OPTIONS,
                                     new JSONObject() {{ //details above
