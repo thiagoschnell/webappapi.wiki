@@ -10,7 +10,7 @@ This sample WebApp app uses App Message integration for send and receive message
 add files [AppMessage.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/AppMessage.java) and [AppMessageReceiver.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/AppMessageReceiver.java) to your project
 
 > ### Web App Api
- add files [WebApp.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebApp.java) to your project
+ add files [WebApp.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebApp.java) and [IWebAppApi.java](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/IWebAppApi.java) to your project
 
 > ### Assets
  add files [jquery-3.6.1.min.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/jquery-3.6.1.min.js), [c.js](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/assets/c.js) to your project in the [assets/](https://github.com/thiagoschnell/webappapi/tree/main/app/src/main/assets) directory. 
