@@ -74,9 +74,8 @@ The following is an example shows how to create a new WebApp and configure WebVi
                     .setDomain("webappapi-server.azurewebsites.net")
                     .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                     .build());
-2.
 
-3. # Load the WebApp
+2. ## Load the WebApp
 
 Add the [index.html](https://github.com/after-project/webappapi-php/blob/main/index.html) on your server, call webapp to load it by passing the server url. At the method onLoadFinish will called if your server url is successfull loaded. Else if got any problem to load server url the method onLoadError will been called.
 
@@ -105,6 +104,31 @@ Add the [index.html](https://github.com/after-project/webappapi-php/blob/main/in
                 });
             
 
+3. ## WebAppApi Callback Interface
+
+Here is an example of how to create a WebAppApi Callback to handle request Api events. 
+
+	private IWebAppApi webAppApiCallback = new IWebAppApi(){
+        @Override
+        public void onRequestCanceled() {
+            Add_Loading_Text("request canceled");
+            Toast.makeText(MainActivity2.this,"Request Api has canceled.",Toast.LENGTH_LONG).show();
+        }
+        @Override
+        public void onResponseApiSuccess(String receiverName, int param, String event, String data) {
+            appMessage.sendTo(receiverName,param,event,data);
+        }
+        @Override
+        public void onResponseApiErrorConnection() {
+            Add_Loading_Text("connection error");
+        }
+        @Override
+        public void onResponseApiErrorScript() {
+            Add_Loading_Text("script error");
+        }
+	};
+
+
 4. ## Requesting your Api url
 
 In this example after onLoadFinish success we call webapp to get Api url you want, in this case your api url is "api.php".
@@ -123,7 +147,8 @@ In this example after onLoadFinish success we call webapp to get Api url you wan
                                         put("receiverName",MainActivity.className);
                                         put("param",0);
                                         put("event","my_request_event_name");
-                                    }} );
+                                    }},
+                                    webAppApiCallback);
 
 
 5. ## License
