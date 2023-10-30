@@ -90,14 +90,7 @@ Add the [index.html](https://github.com/after-project/webappapi-php/blob/main/in
                         } catch (Exception e) {
                             throw new RuntimeException(e);
                         }
-                    }
-                    @Override
-                    public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
-                        handleSslError(error);
-                        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.KITKAT) {
-                            handler.proceed();
-                        }
-                    }
+                    }                    
                     @Override
                     public void onLoadError(WebView view, WebResourceRequest request, WebResourceErrorCompat error) {
                         //load server_url error
