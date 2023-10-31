@@ -100,7 +100,7 @@ Add the [index.html](https://github.com/after-project/webappapi-php/blob/main/in
                 });
             
 
-3. ## WebAppApi Callback Interface
+3. ## Api Callback
 
 Here is an example of how to create a WebAppApi Callback to handle request Api events. 
 
@@ -130,7 +130,7 @@ Here is an example of how to create a WebAppApi Callback to handle request Api e
 	};
 
 
-4. ## Requesting your Api url
+4. ## Api Request
 
 In this example after onLoadFinish success we call webapp to get Api url you want, in this case your api url is "api.php".
 
