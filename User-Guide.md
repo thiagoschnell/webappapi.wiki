@@ -62,7 +62,7 @@ You can do a test, calling sendTo()
 Can also send message to another activity you just need do this replace **MainActivity.className** to receiverName you want. 
 Example appMessage.sendTo(**MainActivity2.className**
 
-# Using WebApp and api
+# Using WebApp
 
 The primary class to use is [WebApp](https://github.com/thiagoschnell/webappapi/blob/main/app/src/main/java/com/after_project/webappapi/WebApp.java).
 
@@ -100,59 +100,11 @@ Add the [index.html](https://github.com/after-project/webappapi-php/blob/main/in
                 });
             
 
-3. ## Api Callback
 
-Here is an example of how to create a WebAppApi Callback to handle request Api events. 
-
-	private WebAppApiCallback webAppApiCallback = new WebAppApiCallback (){
-         @Override
-        public void onRequestCanceled() {
-            Add_Loading_Text("request canceled");
-            Toast.makeText(MainActivity2.this,"Request Api has canceled.",Toast.LENGTH_LONG).show();
-        }
-        @Override
-        public void onRequestApi(String api_url, JSONObject options, JSONObject callback) {
-            String js = "request_url('" + api_url + "',$.parseJSON( '" + options + "' ) ,$.parseJSON( '" + callback + "' ))";
-            webapp.runJavaScript(js);
-        }
-        @Override
-        public void onResponseApi(String receiverName, int param, String event, String data) {
-            appmessage.sendTo(receiverName,param,event,data);
-        }
-        @Override
-        public void onResponseApiConnectionError() {
-            Add_Loading_Text("connection error");
-        }
-        @Override
-        public void onResponseApiScriptError() {
-            Add_Loading_Text("script error");
-        }
-	};
+# Using WebAppApi
 
 
-4. ## Api Request
-
-In this example after onLoadFinish success we call webapp to get Api url you want, in this case your api url is "api.php".
-
-**Note**:If the Api url is out of your server url that you have used to load in webapp, you need do extra configuration at your server.
-
-> Details of third parameter 
-> 1. **receiverName** as identify name of the receiver. Example: appMessage.registerReceiver(**your_receiver_Name_here**
-> 2. **param** id of message default is 0
-> 3. **event** the name of event you want to handle in your Receiver **onReceiveMessage**
-
-		webapp.api.request(
-                                    "api.php", //  your api_url , can be "api.php" or full url "https://webappapi-server.azurewebsites.net/api.php"
-                                    WebApp.DEFAULT_REQUEST_CONFIG_OPTIONS,
-                                    new JSONObject() {{ //details above
-                                        put("receiverName",MainActivity.className);
-                                        put("param",0);
-                                        put("event","my_request_event_name");
-                                    }},
-                                    webAppApiCallback);
-
-
-5. ## License
+## License
 
 Free for hobbies, Dev/Test and small projects.
 
