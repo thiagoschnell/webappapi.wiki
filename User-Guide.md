@@ -107,6 +107,7 @@ Add the [index.html](https://github.com/after-project/webappapi-php/blob/main/in
 
 1. ## Create WebAppApi Request Asynchronous
 _When you execute something asynchronously, you can move on to another task before it finishes._
+
 By default javascript async is set to true. In this example **onRequestApi** call webapp.runJavascript() and then they will go run as Asynchronous mode.
 
 		private WebAppApiRequest webAppApiRequest = new WebAppApiRequest(){
