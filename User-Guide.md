@@ -101,8 +101,113 @@ Add the [index.html](https://github.com/after-project/webappapi-php/blob/main/in
             
 
 
-# Using WebAppApi
+# Using WebAppApi Asynchronous 
 
+
+
+1. ## Create WebAppApi Request Asynchronous
+By default javascript async is set to true. In this example **onRequestApi** call webapp.runJavascript() and then they will go run as Asynchronous mode.
+
+		private WebAppApiRequest webAppApiRequest = new WebAppApiRequest(){
+        @Override
+        public void onRequestCanceled() {
+            Add_Loading_Text("request canceled");
+            Toast.makeText(MainActivity2.this,"Request Api has canceled.",Toast.LENGTH_LONG).show();
+        }
+        @Override
+        public void onRequestApi(String api_url, JSONObject options, JSONObject callback) {
+            String js = "request_url('" + api_url + "',$.parseJSON( '" + options + "' ) ,$.parseJSON( '" + callback + "' ))";
+            webapp.runJavaScript(js);
+        }
+    	};
+
+
+2. ## Create WebAppApi Response
+
+		private WebAppApiResponse webAppApiResponse = new WebAppApiResponse(){
+        @Override
+        public void onResponseApi(String receiverName, int param, String event, String data) {
+            mainActivity2AppMessage.sendTo(receiverName,param,event,data);
+        }
+        @Override
+        public void onResponseApiConnectionError() {
+            Add_Loading_Text("connection error");
+        }
+        @Override
+        public void onResponseApiScriptError() {
+            Add_Loading_Text("script error");
+        }
+		};
+
+3. ## Create WebAppApi Task Asynchronous
+Set WebAppApi response handle
+
+	mainActivity2WebApp.api.setWebAppApiResponse(webAppApiResponse);
+
+Create new a WebAppApi Task Asynchronous
+
+ 	mainActivity2WebApp.api.newTask(new WebAppApiTask(webAppApiRequest)).
+                                    prepare("api.php",
+                                            new JSONObject(WebApp.DEFAULT_REQUEST_CONFIG_OPTIONS),
+                                            new JSONObject() {{
+                                                put("receiverName",MainActivity2.className); //can also change the receiverName to MainActivity.className
+                                                put("param",0);
+                                                put("event","my_request_event_name");
+                                            }})
+                                    .execute();
+
+
+# Using WebAppApi Synchronous
+
+1. ## Create WebAppApi Request synchronous
+_When you execute something synchronously, you wait for it to finish before moving on to another task._
+ 
+In this example **onRequestApi** call webapp.evalJavaScript() and then they will go run as synchronous mode. In this case to get full return we need configure async, see how configure it in need step.
+
+ 	private WebAppApiRequest webAppApiRequest = new WebAppApiRequest(){
+        @Override
+        public void onRequestCanceled() {
+            Add_Loading_Text("request canceled");
+            Toast.makeText(MainActivity3.this,"Request Api has canceled.",Toast.LENGTH_LONG).show();
+        }
+        @Override
+        public void onRequestApi(String api_url, JSONObject options, JSONObject callback) {
+            String js = "request_url('" + api_url + "',$.parseJSON( '" + options + "' ) ,$.parseJSON( '" + callback + "' ))";
+            mainActivity3WebApp.evalJavaScript(js, new ValueCallback() {
+                @Override
+                public void onReceiveValue(Object value) {
+                    //To do
+                    // on request completed
+                }
+            });
+        }
+    };
+
+2. ## Create WebAppApi Task synchronous
+Configure asyn to work in synchronously.
+
+ 	JSONObject joptions = new JSONObject(WebApp.DEFAULT_REQUEST_CONFIG_OPTIONS);
+    joptions.put("async",false);
+
+Configuration of App Message to send the response to receiverName you want. in this example the response will go return to the App Message Receiver in Mainactivity3.
+
+ 	JSONObject jcallback = new JSONObject() {{
+                                put("receiverName",MainActivity3.className);
+                                put("param",0);
+                                put("event","my_request_event_name");
+                            }};
+
+
+Set WebAppApi response handle
+
+	webapp.api.setWebAppApiResponse(webAppApiResponse);
+
+
+Create new a WebAppApi Task Synchronous
+
+ 	webapp.api.newTask(new WebAppApiTask(webAppApiRequest))
+	.prepare("api.php?id=0", joptions,jcallback)
+	.execute();
 
 ## License
 
