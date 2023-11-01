@@ -129,7 +129,7 @@ By default javascript async is set to true. In this example **onRequestApi** cal
 		private WebAppApiResponse webAppApiResponse = new WebAppApiResponse(){
         @Override
         public void onResponseApi(String receiverName, int param, String event, String data) {
-            mainActivity2AppMessage.sendTo(receiverName,param,event,data);
+            appmessage.sendTo(receiverName,param,event,data);
         }
         @Override
         public void onResponseApiConnectionError() {
@@ -144,11 +144,11 @@ By default javascript async is set to true. In this example **onRequestApi** cal
 3. ## Create WebAppApi Task Asynchronous
 Set WebAppApi response handle
 
-	mainActivity2WebApp.api.setWebAppApiResponse(webAppApiResponse);
+	webapp.api.setWebAppApiResponse(webAppApiResponse);
 
 Create new a WebAppApi Task Asynchronous
 
- 	mainActivity2WebApp.api.newTask(new WebAppApiTask(webAppApiRequest)).
+ 	webapp.api.newTask(new WebAppApiTask(webAppApiRequest)).
                                     prepare("api.php",
                                             new JSONObject(WebApp.DEFAULT_REQUEST_CONFIG_OPTIONS),
                                             new JSONObject() {{
@@ -175,7 +175,7 @@ In this example **onRequestApi** call webapp.evalJavaScript() and then they will
         @Override
         public void onRequestApi(String api_url, JSONObject options, JSONObject callback) {
             String js = "request_url('" + api_url + "',$.parseJSON( '" + options + "' ) ,$.parseJSON( '" + callback + "' ))";
-            mainActivity3WebApp.evalJavaScript(js, new ValueCallback() {
+            webapp.evalJavaScript(js, new ValueCallback() {
                 @Override
                 public void onReceiveValue(Object value) {
                     //To do
