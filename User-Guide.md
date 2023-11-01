@@ -164,7 +164,7 @@ Create new a WebAppApi Task Asynchronous
 1. ## Create WebAppApi Request synchronous
 _When you execute something synchronously, you wait for it to finish before moving on to another task._
  
-In this example **onRequestApi** call webapp.evalJavaScript() and then they will go run as synchronous mode. In this case to get full return we need configure async, see how configure it in need step.
+In this example **onRequestApi** call webapp.evalJavaScript() and then they will go run as synchronous mode. In this case to get full return we need configure async, see how configure it in next step.
 
  	private WebAppApiRequest webAppApiRequest = new WebAppApiRequest(){
         @Override
