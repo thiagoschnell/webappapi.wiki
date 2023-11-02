@@ -1,6 +1,8 @@
 
 # WebApp Api for Android [![sponsor-button54 2](https://github.com/thiagoschnell/webappapi/assets/78884351/52939df4-66cd-4d2c-8d07-e64ebdb8be1b)](https://github.com/sponsors/thiagoschnell)
 
+
+
 WebApp Api is Android extended Webview Client are flexible, safe and easier request your Api and supports for using **Cross-Origin Resource Sharing (CORS)**. 
 
 This sample WebApp app uses App Message integration for send and receive messages through broadcasts.
@@ -9,13 +11,13 @@ Through the integrated AppMessage allow request Api by activity A and Return the
 
 _**minimum SDK version**: Android 5.1 (API 21) (recommended), but you also can run on Android 4.4 (API 19) and higher._
 
-_**License**_
-
-	Free for hobbies, Dev/Test and small projects
 
 **To run the samples** **[Download Android studio Canary](https://developer.android.com/studio/preview)**
-## Become a sponsor
-[![sponsor-button75 2](https://github.com/thiagoschnell/webappapi/assets/78884351/e72144e8-475d-42fa-a08d-0703b55716c7)](https://github.com/sponsors/thiagoschnell)
+
+## License
+
+This repository is available under the [MIT License](https://github.com/thiagoschnell/webappapi/blob/main/LICENSE).
+
 ## Developer sources
 
 
@@ -36,19 +38,31 @@ Server Files for this WebApp app sample
 * [user guide page](https://github.com/thiagoschnell/webappapi/wiki/User-Guide) This guide contains examples on how to use WebApp Api in your code
 
 
-## Example 
+## Examples 
 
-**REQUEST SUCCESS**
 
-![webappapi-example1-success](https://github.com/thiagoschnell/webappapi/assets/78884351/75631452-b365-45e2-8277-63df70329815)
+**Single Request**
+
+
+<img alt="alt_text" width="192px" src="https://github.com/thiagoschnell/webappapi/assets/78884351/1782751c-f7b3-47e8-a42d-bb922ad940cc" />
+
+
+**On Demand Requests**
+
+<img alt="alt_text" width="192px" src="https://github.com/thiagoschnell/webappapi/assets/78884351/e2bfec3a-66dd-4c24-9dc7-b3372c27e735" />
+
+
+
+**On Demand "Parallel" Requests**
+
+<img alt="alt_text" width="192px" src="https://github.com/thiagoschnell/webappapi/assets/78884351/fdea0168-75a7-4b7f-96f6-f505abfb0589" />
 
 
 **REQUEST WITH NO INTERNET**
 
-![webappapi-example1-request-error](https://github.com/thiagoschnell/webappapi/assets/78884351/f03d9350-9124-49af-a9aa-eeeee5d66157)
+![webapp-api-example1-connection_error](https://github.com/thiagoschnell/webappapi/assets/78884351/831a7668-d758-4bdd-bb09-7747205a7308)
 
 
 **LOADING WITH NO INTERNET**
 
 ![webappapi-example1-load-error](https://github.com/thiagoschnell/webappapi/assets/78884351/05411355-a063-44a8-879f-168c9c6ef562)
-
