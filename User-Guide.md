@@ -230,7 +230,3 @@ Create On Demand "Parallel" Tasks
  	webapp.api.newTask(new WebAppApiTask(webAppApiRequest)).prepare("api.php?id=4", joptions,jcallback).executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
  	webapp.api.newTask(new WebAppApiTask(webAppApiRequest)).prepare("api.php?id=5", joptions,jcallback).executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
                            
-
-## License
-
-This repository is available under the [MIT License](https://github.com/thiagoschnell/webappapi/blob/main/LICENSE).
