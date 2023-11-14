@@ -150,7 +150,7 @@ Create new a WebAppApi Task Asynchronous
 
  	webapp.api.newTask(new WebAppApiTask(webAppApiRequest)).
                                     prepare("api.php",
-                                            new JSONObject(WebApp.DEFAULT_REQUEST_CONFIG_OPTIONS),
+                                            new JSONObject(WebApp.DEFAULT_REQUEST_API_OPTIONS),
                                             new JSONObject() {{
                                                 put("receiverName",MainActivity2.className); //can also change the receiverName to MainActivity.className
                                                 put("param",0);
@@ -188,7 +188,7 @@ In this example **onRequestApi** call webapp.evalJavaScript() and then they will
 2. ## Create WebAppApi Task synchronous
 Configure asyn to work in synchronously.
 
- 	JSONObject joptions = new JSONObject(WebApp.DEFAULT_REQUEST_CONFIG_OPTIONS);
+ 	JSONObject joptions = new JSONObject(WebApp.DEFAULT_REQUEST_API_OPTIONS);
     joptions.put("async",false);
 
 Configuration of App Message to send the response to receiverName you want. in this example the response will go return to the App Message Receiver in Mainactivity3.
