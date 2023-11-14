@@ -132,7 +132,7 @@ By default javascript async is set to true. In this example **onRequestApi** cal
             appmessage.sendTo(receiverName,param,event,data);
         }
         @Override
-        public void onResponseApiConnectionError() {
+        public void onResponseApiConnectionError(String receiverName) {
             Add_Loading_Text("connection error");
         }
         @Override
