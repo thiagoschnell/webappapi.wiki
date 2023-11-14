@@ -52,7 +52,7 @@ Create a new App Message Receiver, you can use the AppMessageReceiver.ReceiverCa
 
 Now register the receiver in the appMessage, to identify the registered receiver add a receiver name, you can use the class name of activity
 
-	appMessage.registerReceiver(MainActivity.className,appMessageReceiver.receiver);
+	appMessage.registerReceiver(MainActivity.className,appMessageReceiver);
 
 > **NOTE**: you are free to reuse the same object appMessage for register multiple AppMessageReceiver.ReceiverCallback on appMessage.registerReceiver.
 
