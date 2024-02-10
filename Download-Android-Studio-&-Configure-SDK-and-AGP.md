@@ -27,8 +27,11 @@ Please follow the below steps:
 
 New versions of Android Studio on beginning importing project they are showing this message as bellow
 
-<img alt="alt_text" width="300px" src="https://github.com/thiagoschnell/webappapi/assets/78884351/92fe9f57-7b9f-4717-a7b3-e03b0ade309c" />
+<img alt="alt_text" width="300px" src="https://github.com/thiagoschnell/webappapi/assets/78884351/92fe9f57-7b9f-4717-a7b3-e03b0ade309c" /><br>
 Just click on blue button.
+
+<img alt="alt_text" width="300px" src="https://github.com/thiagoschnell/webappapi/assets/78884351/24642160-8322-4f2f-89be-32dbdbb36113" /><br>
+Just click on OK button.
 
 <h3>Locate your SDK installation directory</h3>
 The default location of this directory varies by platform:
