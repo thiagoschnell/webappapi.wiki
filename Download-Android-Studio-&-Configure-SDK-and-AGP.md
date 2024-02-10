@@ -21,7 +21,7 @@ Please follow the below steps:
 
     local.properties
 
-    click on the line ico as in the image below to open the settings dialog to change the directory 
+    on the sdk.dir line digit your SDK path or click in the icon as in the image below to open the settings dialog to change the directory 
     
 ![sdk2](https://github.com/thiagoschnell/webappapi/assets/78884351/ccd1830b-dfed-425a-b31b-61dd8e4ff8b0)
 
